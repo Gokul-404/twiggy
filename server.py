@@ -35,6 +35,10 @@ async def token(req):
     except (ValueError,KeyError,TypeError,AttributeError): return JSONResponse({"error":"invalid profile"},422)
 
 import web; web.install(mcp)
+_raw_app=mcp.streamable_http_app(stateless_http=True)
+async def app(scope,receive,send):
+    if scope["type"]=="http": core.ensure_seeded()
+    await _raw_app(scope,receive,send)
 if __name__=="__main__":
     core.seed()
-    uvicorn.run(mcp.streamable_http_app(stateless_http=True),host=os.getenv("HOST","127.0.0.1"),port=int(os.getenv("PORT","8000")))
+    uvicorn.run(app,host=os.getenv("HOST","127.0.0.1"),port=int(os.getenv("PORT","8000")))
