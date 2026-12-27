@@ -103,7 +103,8 @@ def install(mcp):
             ev=lambda d:"data: "+json.dumps(d)+"\n\n"
             try:
                 c=CONV.setdefault(uid,{"history":[],"cid":None})
-                msgs,cid,trace=await agent.run_turn(f"http://127.0.0.1:{os.getenv('PORT','8000')}/mcp",tok,agent.gemini(),c["history"],str(b.get("message",""))[:2000],c["cid"])
+                mcp_url=os.getenv("MCP_URL") or (f"{str(r.base_url).rstrip('/')}/mcp" if os.getenv("VERCEL") else f"http://127.0.0.1:{os.getenv('PORT','8000')}/mcp")
+                msgs,cid,trace=await agent.run_turn(mcp_url,tok,agent.gemini(),c["history"],str(b.get("message",""))[:2000],c["cid"])
                 CONV[uid]={"history":msgs,"cid":cid}
                 for n,a,res in trace: yield ev({"type":"tool","name":n,"args":a,"result":res})
                 t=msgs[-1].content
