@@ -59,6 +59,16 @@ def _norm_row(model,r):
         price_inr=r["price_inr"] if r.get("price_inr") is not None else r["price"],
         prep_time_minutes=r["prep_time_minutes"] if r.get("prep_time_minutes") is not None else r["prep_minutes"],rating=r["rating"])
 
+_SEEDED=False
+def ensure_seeded():
+    global _SEEDED
+    if _SEEDED: return
+    Base.metadata.create_all(engine)
+    with Session(engine) as s:
+        empty=s.query(Restaurant).count()==0
+    if empty: seed()
+    _SEEDED=True
+
 def seed(reset=False):
     if reset: Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
