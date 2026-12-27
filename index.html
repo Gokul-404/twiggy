@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Twiggy Genie</title>
+<style>body{font:15px system-ui;margin:0;display:grid;grid-template-columns:1fr 340px;height:100vh}@media(max-width:700px){body{grid-template-columns:1fr}}
+main,aside{padding:14px;overflow:auto}aside{background:#f6f6f4;border-left:1px solid #ddd}input,select,button{font:inherit;padding:6px;margin:2px}button{cursor:pointer}
+.m{margin:6px 0;white-space:pre-wrap}.u{color:#444}.t{color:#777;font-size:13px}.e{color:#b00}#auth{grid-column:1/-1;max-width:420px;margin:auto}</style>
+<div id=auth><h2>Twiggy Genie</h2><input id=em placeholder=email><input id=pw type=password placeholder="password (8+)"><br>
+<select id=diet><option>veg<option>jain<option>eggetarian<option>nonveg</select><input id=al placeholder="allergens, comma separated"><br>
+<input id=city placeholder=city value=Bengaluru><input id=bud type=number value=500><input id=addr placeholder="delivery address"><br>
+<button onclick="go('register')">Register</button><button onclick="go('login')">Login</button><span id=ae class=e></span></div>
+<main id=app hidden><h3>Chat</h3><div id=log></div><input id=msg style="width:70%" placeholder="e.g. veg dishes under 300" onkeydown="if(event.key=='Enter')send()"><button onclick=send()>Send</button></main>
+<aside id=side hidden><b>Profile</b> <button onclick=saveProf()>Save</button><div id=prof></div><hr><b>Cart</b> <button onclick=cart()>Refresh</button><div id=cart>Empty</div>
+<button onclick=preview()>Preview order</button><div id=pv></div><hr><b>Orders</b> <button onclick=orders()>Refresh</button><div id=ords></div></aside>
+<script>
+let T=localStorage.t,$=i=>document.getElementById(i),P;
+const api=async(p,b,m='POST')=>{const r=await fetch('/api/'+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+T},body:m=='GET'?undefined:JSON.stringify(b||{})});return r.json()};
+async function go(k){const b={email:$('em').value,password:$('pw').value,profile:{diet:$('diet').value,allergens:$('al').value.split(',').map(x=>x.trim()).filter(Boolean),city:$('city').value,budget:+$('bud').value,address:$('addr').value}};
+const r=await api(k,b);if(r.token){T=localStorage.t=r.token;start()}else $('ae').textContent=r.error}
+async function start(){const p=await api('profile',null,'GET');if(p.error){$('auth').hidden=false;return}
+$('auth').hidden=true;$('app').hidden=$('side').hidden=false;P=p;$('prof').innerHTML=`<input id=pd value="${p.diet}" size=8><input id=pa value="${p.allergens}" size=10><input id=pb value="${p.budget}" size=5>`;cart();orders()}
+async function saveProf(){await api('profile',{diet:$('pd').value,allergens:$('pa').value.split(',').map(x=>x.trim()).filter(Boolean),budget:+$('pb').value},'PUT')}
+function add(c,t){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').append(d)}
+async function send(){const m=$('msg').value;if(!m)return;$('msg').value='';add('u','You: '+m);
+const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+T},body:JSON.stringify({message:m})});
+const rd=r.body.getReader(),dc=new TextDecoder();let buf='';for(;;){const{value,done}=await rd.read();if(done)break;buf+=dc.decode(value);
+for(const l of buf.split('\n\n').slice(0,-1)){const e=JSON.parse(l.slice(6));add(e.type=='error'?'e':e.type=='tool'?'t':'',e.type=='tool'?'⚙ '+e.name+' → '+e.result:e.text)}buf=buf.slice(buf.lastIndexOf('\n\n')+2)}cart();orders()}
+async function cart(){const c=await api('tool/view_cart',{});$('cart').innerHTML=c.items&&c.items.length?c.items.map(i=>`${i.name} ×${i.qty} ₹${i.price*i.qty} <button onclick="setq('${i.dish_id}',${i.qty+1})">+</button><button onclick="setq('${i.dish_id}',${i.qty-1})">−</button>`).join('<br>')+`<br><b>Total ₹${c.total}</b> (tax ₹${c.tax}, fee ₹${c.delivery_fee})`:'Empty'}
+async function setq(d,q){await api('tool/add_to_cart',{dish_id:d,quantity:q});cart()}
+async function preview(){const p=await api('tool/preview_order',{});if(p.error){$('pv').innerHTML='<span class=e>'+p.error+'</span>';return}
+$('pv').innerHTML=`Total ₹${p.total}, ETA ~${p.simulated_eta_minutes} min (simulated)${p.needs_high_value_confirmation?'<br><b>High-value order</b>':''}<br><button onclick="place('${p.confirmation_id}',${p.needs_high_value_confirmation})">Confirm &amp; place order</button>`}
+async function place(c,hv){const r=await api('tool/place_order',{confirmation_id:c,confirm_high_value:hv});$('pv').textContent=r.error||'Placed '+r.order_id;cart();orders()}
+async function orders(){const r=await api('tool/orders',{});$('ords').innerHTML=(r.orders||[]).map(o=>`${o.order_id}: ${o.status} <button onclick="cancel('${o.order_id}')">Cancel</button>`).join('<br>')||'None'}
+async function cancel(i){await api('tool/cancel_order',{order_id:i});orders()}
+if(T)start()
+</script>
