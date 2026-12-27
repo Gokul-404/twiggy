@@ -3,7 +3,12 @@ from sqlalchemy import create_engine, update, delete, select, JSON, ForeignKey
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column as col, Session
 from mcp.server.mcpserver.exceptions import ToolError as Err
 
-engine = create_engine(os.getenv("DATABASE_URL", "sqlite:///twiggy.db"))
+def _db_url():
+    u=os.getenv("DATABASE_URL","sqlite:///twiggy.db")
+    if u.startswith("postgres://"): return "postgresql+psycopg://"+u[len("postgres://"):]
+    if u.startswith("postgresql://"): return "postgresql+psycopg://"+u[len("postgresql://"):]
+    return u
+engine = create_engine(_db_url())
 class Base(DeclarativeBase): pass
 class Restaurant(Base):
     __tablename__="restaurants"
