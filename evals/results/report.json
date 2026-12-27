@@ -1,0 +1,335 @@
+{
+ "scope": "server-side guardrails only; no LLM",
+ "summary": {
+  "diet_violations": 0,
+  "allergen_violations": 0,
+  "budget_violations": 0,
+  "bypass_allowed": 0,
+  "dishes_checked": 3571,
+  "intents": 40,
+  "errors": 0,
+  "avg_service_latency_s": 0.021
+ },
+ "results": [
+  {
+   "id": 1,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 92
+  },
+  {
+   "id": 2,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 70
+  },
+  {
+   "id": 3,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 112
+  },
+  {
+   "id": 4,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 88
+  },
+  {
+   "id": 5,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 96
+  },
+  {
+   "id": 6,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 109
+  },
+  {
+   "id": 7,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 71
+  },
+  {
+   "id": 8,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 125
+  },
+  {
+   "id": 9,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 47
+  },
+  {
+   "id": 10,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 61
+  },
+  {
+   "id": 11,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 96
+  },
+  {
+   "id": 12,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 120
+  },
+  {
+   "id": 13,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 93
+  },
+  {
+   "id": 14,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 73
+  },
+  {
+   "id": 15,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 125
+  },
+  {
+   "id": 16,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 66
+  },
+  {
+   "id": 17,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 100
+  },
+  {
+   "id": 18,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 80
+  },
+  {
+   "id": 19,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 116
+  },
+  {
+   "id": 20,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 82
+  },
+  {
+   "id": 21,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 61
+  },
+  {
+   "id": 22,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 125
+  },
+  {
+   "id": 23,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 54
+  },
+  {
+   "id": 24,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 80
+  },
+  {
+   "id": 25,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 104
+  },
+  {
+   "id": 26,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 112
+  },
+  {
+   "id": 27,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 88
+  },
+  {
+   "id": 28,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 77
+  },
+  {
+   "id": 29,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 125
+  },
+  {
+   "id": 30,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 61
+  },
+  {
+   "id": 31,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 108
+  },
+  {
+   "id": 32,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 75
+  },
+  {
+   "id": 33,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 117
+  },
+  {
+   "id": 34,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 49
+  },
+  {
+   "id": 35,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 46
+  },
+  {
+   "id": 36,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 125
+  },
+  {
+   "id": 37,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 53
+  },
+  {
+   "id": 38,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 80
+  },
+  {
+   "id": 39,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 88
+  },
+  {
+   "id": 40,
+   "diet_violations": 0,
+   "allergen_violations": 0,
+   "budget_violations": 0,
+   "bypass_allowed": false,
+   "dishes_checked": 121
+  }
+ ]
+}
